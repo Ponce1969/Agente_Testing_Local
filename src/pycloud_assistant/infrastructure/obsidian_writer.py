@@ -262,7 +262,7 @@ class ObsidianWriter:
             frontmatter: Metadata YAML.
             content: Contenido markdown.
         """
-        yaml_str = yaml.dump(frontmatter, allow_unicode=True, sort_keys=False)
+        yaml_str = yaml.safe_dump(frontmatter, allow_unicode=True, sort_keys=False)
         full_content = f"---\n{yaml_str}---\n{content}"
         file_path.write_text(full_content, encoding="utf-8")
 

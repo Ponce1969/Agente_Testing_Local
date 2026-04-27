@@ -9,10 +9,11 @@ from .notebooklm_parser import (
     extract_text,
     safe_find_title,
 )
-from .obsidian_writer import ObsidianWriter, load_note_frontmatter
 from .ollama_adapter import OllamaAdapter
+from .obsidian_writer import ObsidianWriter, load_note_frontmatter
 from .rich_adapter import RichAdapter
 from .tag_generator import TagGenerator, TagSet, promote_to_verified
+from .url_ingester import URLIngester, IngestedContent
 
 __all__ = [
     "KBLocalAdapter",
@@ -29,4 +30,6 @@ __all__ = [
     "load_note_frontmatter",
     "promote_to_verified",
     "safe_find_title",
+    "URLIngester",
+    "IngestedContent",
 ]

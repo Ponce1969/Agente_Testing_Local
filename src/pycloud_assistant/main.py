@@ -18,6 +18,7 @@ from .infrastructure import (
     OllamaAdapter,
     RichAdapter,
     SQLiteMemoryAdapter,
+    URLIngester,
     load_note_frontmatter,
     promote_to_verified,
 )
@@ -626,6 +627,67 @@ def repl(
             asyncio.run(run_chat(user_input))
         except Exception as e:
             ui.print_error(f"Error: {e}")
+
+
+if __name__ == "__main__":
+    app()
+
+
+@app.command()
+def ingest_url(
+    url: str = typer.Argument(..., help="URL to ingest as knowledge"),
+    vault_path: Annotated[
+        Path,
+        typer.Option("--vault", help="Obsidian vault path"),
+    ] = Path("C:/Users/cerra/obsidian_cerebro"),
+    title: str = typer.Option(None, "--title", "-t", help="Custom title (auto-detect if not provided)"),
+    tags: str = typer.Option(None, "--tags", help="Comma-separated tags (auto-detect if not provided)"),
+) -> None:
+    """Ingest a URL as knowledge note in Obsidian.
+
+    Fetches the URL, extracts content, and saves to Knowledge folder.
+    Automatically detects tags from content.
+
+    Example:
+        pycloud ingest-url "https://docs.python.org/3/library/dataclasses.html"
+        pycloud ingest-url "https://github.com/cerra/agent" --tags "python,cli"
+    """
+    import asyncio
+        
+    ui = RichAdapter()
+    writer = ObsidianWriter(vault_path)
+    
+    try:
+        ui.print_info(f"Fetching: {url}")
+        
+        ingester = URLIngester()
+        try:
+            content = ingester.ingest(url)
+        finally:
+            ingester.close()
+        
+        note_title = title or content.title
+        custom_tags = tags.split(",") if tags else content.tags
+
+        ui.print_info(f"Title: {content.title}")
+        ui.print_info(f"Source type: {content.source_type}")
+        ui.print_info(f"Tags: {custom_tags}")
+
+        preview_content = f"Source: {url}\n\n" + content.content[:2000] + "\n\n[...content truncated, see original URL for full content...]"
+        custom_tags = [t.strip() for t in custom_tags if t.strip()]
+
+        path = writer.save_knowledge(
+            title=note_title,
+            content=preview_content,
+            source_session=None,
+            custom_tags=custom_tags,
+        )
+        
+        ui.print_success(f"Saved to: {path.name}")
+        
+    except Exception as e:
+        ui.print_error(f"Failed to ingest: {e}")
+        raise typer.Exit(code=1)
 
 
 if __name__ == "__main__":
