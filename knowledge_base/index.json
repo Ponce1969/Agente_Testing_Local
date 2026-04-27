@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "documents": [
+    {
+      "id": "f351c343-84f8-41b0-9020-9708d7f44602",
+      "path": "knowledge_base\\processed\\bdf5e2f9bb5b.md",
+      "title": "@dataclass basico",
+      "source": "notebooklm",
+      "tags": [],
+      "created_at": "2026-04-22T23:35:59.956956",
+      "hash": "bdf5e2f9bb5b"
+    },
+    {
+      "id": "94783f05-4687-4b8f-ab83-71893275addc",
+      "path": "notebooklm_d59037c5_c2ae9b870865.md",
+      "title": "Aprende SOLID en 5 minutos (explicado f\u00e1cil)",
+      "source": "notebooklm:SourceType.YOUTUBE",
+      "tags": [
+        "youtube"
+      ],
+      "created_at": "2026-04-23T00:16:48.425975",
+      "hash": "c2ae9b870865"
+    },
+    {
+      "id": "9a826523-a39d-4980-a803-f1d8ae0fdc63",
+      "path": "notebooklm_87a53556_4435692afe28.md",
+      "title": "Deja De Confundirte Con Las Colas \u2014 As\u00ed Se Entiende",
+      "source": "notebooklm:SourceType.YOUTUBE",
+      "tags": [
+        "youtube"
+      ],
+      "created_at": "2026-04-23T00:16:50.932854",
+      "hash": "4435692afe28"
+    },
+    {
+      "id": "b3ceeb14-12f5-4e86-8ac4-610cb58227d3",
+      "path": "notebooklm_57db93d8_b75c3f9b3bec.md",
+      "title": "Deja de escribir c\u00f3digo espagueti \ud83c\udf5d | Herencia en POO en 60 segundos",
+      "source": "notebooklm:YOUTUBE",
+      "tags": [
+        "YOUTUBE"
+      ],
+      "created_at": "2026-04-23T00:19:03.097477",
+      "hash": "b75c3f9b3bec"
+    },
+    {
+      "id": "4a29bd01-40a8-465d-94be-5d661cc1d94b",
+      "path": "notebooklm_56247f66_4995540f8f7a.md",
+      "title": "GitHub - faif/python-patterns: A collection of design patterns/idioms in Python \u00b7 GitHub",
+      "source": "notebooklm:WEB_PAGE",
+      "tags": [
+        "WEB_PAGE"
+      ],
+      "created_at": "2026-04-23T00:19:05.862929",
+      "hash": "4995540f8f7a"
+    },
+    {
+      "id": "62f91784-244d-4eb5-b6ae-0b712389d4ad",
+      "path": "notebooklm_abfb99f4_bf5871b6292a.md",
+      "title": "Las 8 Estructuras de Datos que TODO Programador Usa (Pero Nadie Explica Bien)",
+      "source": "notebooklm:YOUTUBE",
+      "tags": [
+        "YOUTUBE"
+      ],
+      "created_at": "2026-04-23T00:19:06.693821",
+      "hash": "bf5871b6292a"
+    },
+    {
+      "id": "d8dba407-2bf5-4035-9ff1-c5cefa48f3c4",
+      "path": "notebooklm_bf109c9c_39e8aaf54aa4.md",
+      "title": "POO Explicada Con Gatos (Ahora S\u00ed Tiene Sentido)",
+      "source": "notebooklm:YOUTUBE",
+      "tags": [
+        "YOUTUBE"
+      ],
+      "created_at": "2026-04-23T00:19:09.367202",
+      "hash": "39e8aaf54aa4"
+    },
+    {
+      "id": "960d99d6-09ac-466c-90de-17e7e7485b7b",
+      "path": "notebooklm_d20503f4_ac2ea93620c6.md",
+      "title": "luciano_ramalho_fluent_python_clear_concise_and_effective_programming.pdf",
+      "source": "notebooklm:PDF",
+      "tags": [
+        "PDF"
+      ],
+      "created_at": "2026-04-23T00:19:10.257190",
+      "hash": "ac2ea93620c6"
+    }
+  ]
+}

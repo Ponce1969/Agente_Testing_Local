@@ -1,0 +1,108 @@
+/* PyCloud Graph Styles - Obsidian Snippet
+ *
+ * Activate: Settings → Appearance → CSS Snippets → Enable this snippet
+ * Or copy to: .obsidian/snippets/pycloud-graph.css
+ *
+ * Colors for PyCloud tags in the graph view.
+ */
+
+/* === ORIGEN === */
+.graph-view.color-fill-tag[data-tag="pycloud"] {
+  color: #4a90d9;
+}
+
+/* === TIPOS === */
+.graph-view.color-fill-tag[data-tag="ai-chat"] {
+  color: #9b59b6;
+}
+
+.graph-view.color-fill-tag[data-tag="knowledge"] {
+  color: #27ae60;
+}
+
+.graph-view.color-fill-tag[data-tag="source"] {
+  color: #e67e22;
+}
+
+.graph-view.color-fill-tag[data-tag="daily"] {
+  color: #95a5a6;
+}
+
+/* === ESTADOS === */
+.graph-view.color-fill-tag[data-tag="unverified"] {
+  color: #e74c3c;
+  stroke-width: 2px;
+  stroke: #c0392b;
+}
+
+.graph-view.color-fill-tag[data-tag="verified"] {
+  color: #1e8449;
+}
+
+.graph-view.color-fill-tag[data-tag="deprecated"] {
+  color: #7f8c8d;
+  opacity: 0.6;
+}
+
+.graph-view.color-fill-tag[data-tag="archived"] {
+  color: #a0522d;
+}
+
+/* === TEMAS === */
+.graph-view.color-fill-tag[data-tag="python"] {
+  color: #f1c40f;
+}
+
+.graph-view.color-fill-tag[data-tag="typing"] {
+  color: #3498db;
+}
+
+.graph-view.color-fill-tag[data-tag="async"] {
+  color: #1abc9c;
+}
+
+.graph-view.color-fill-tag[data-tag="testing"] {
+  color: #2ecc71;
+}
+
+.graph-view.color-fill-tag[data-tag="devops"] {
+  color: #e67e22;
+}
+
+.graph-view.color-fill-tag[data-tag="fastapi"] {
+  color: #009688;
+}
+
+.graph-view.color-fill-tag[data-tag="cli"] {
+  color: #607d8b;
+}
+
+.graph-view.color-fill-tag[data-tag="dataclass"] {
+  color: #8e44ad;
+}
+
+.graph-view.color-fill-tag[data-tag="pattern-matching"] {
+  color: #e91e63;
+}
+
+/* === EFECTOS ESPECIALES === */
+/* Nodo unverified: pulsa para llamar atencion */
+@keyframes pulse-unverified {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.graph-view.color-fill-tag[data-tag="unverified"] {
+  animation: pulse-unverified 2s infinite;
+}
+
+/* Lineas de conexion */
+.graph-view.color-line {
+  color: #34495e;
+  opacity: 0.4;
+}
+
+.graph-view.color-line-highlight {
+  color: #4a90d9;
+  opacity: 0.8;
+}

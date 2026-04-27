@@ -1,0 +1,90 @@
+<div class="content-container">
+  <article class="note-article">
+    <h1>Python Fluido — Dataclasses Modernas</h1>
+
+    <section>
+      <h2>@dataclass básico</h2>
+      <p>El decorador <code>@dataclass</code> del módulo <code>dataclasses</code> genera automáticamente métodos especiales como <code>__init__</code>, <code>__repr__</code> y <code>__eq__</code>.</p>
+
+      <pre><code>from dataclasses import dataclass
+
+@dataclass
+class Coordenada:
+    latitud: float
+    longitud: float
+
+c = Coordenada(40.4168, -3.7038)
+print(c)  # Coordenada(latitud=40.4168, longitud=-3.7038)</code></pre>
+    </section>
+
+    <section>
+      <h2>Inmutabilidad: frozen=True</h2>
+      <p>Para crear objetos inmutables que puedan usarse como keys de diccionario o elementos de set:</p>
+
+      <pre><code>@dataclass(frozen=True)
+class Punto:
+    x: float
+    y: float
+
+p = Punto(1.0, 2.0)
+# p.x = 3.0  # Lanza FrozenInstanceError</code></pre>
+
+      <p><strong>Ventajas:</strong></p>
+      <ul>
+        <li>Hashable: pueden ir en <code>set</code> y <code>dict</code> keys</li>
+        <li>Thread-safe sin locks</li>
+        <li>Previene bugs por mutación accidental</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Optimización de memoria: slots=True</h2>
+      <p>Python 3.10+ permite <code>slots=True</code>, eliminando el <code>__dict__</code> por instancia:</p>
+
+      <pre><code>@dataclass(frozen=True, slots=True)
+class Punto:
+    x: float
+    y: float
+
+# Uso de memoria: ~50% menos para miles de instancias</code></pre>
+    </section>
+
+    <section>
+      <h2>Self en métodos de clase (Python 3.11+)</h2>
+      <p>El tipo <code>Self</code> permite que el type checker infiera correctamente la clase en factories:</p>
+
+      <pre><code>from typing import Self
+
+@dataclass
+class Rectangulo:
+    ancho: float
+    alto: float
+
+    @classmethod
+    def cuadrado(cls, lado: float) -> Self:
+        return cls(lado, lado)
+
+# El type checker sabe que r es Rectangulo, no object
+r = Rectangulo.cuadrado(5.0)</code></pre>
+    </section>
+
+    <section>
+      <h2>Serialización a JSON</h2>
+      <p><code>asdict()</code> convierte a diccionario. Para tipos no serializables nativamente:</p>
+
+      <pre><code>from dataclasses import asdict, dataclass
+from pathlib import Path
+import json
+
+@dataclass(frozen=True)
+class Config:
+    nombre: str
+    ruta: Path
+
+c = Config("app", Path("/data"))
+# Custom encoder para Path
+json.dumps(asdict(c), default=str)
+# {"nombre": "app", "ruta": "/data"}</code></pre>
+    </section>
+  </article>
+</div>
