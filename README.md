@@ -1,90 +1,116 @@
 # PyCloud Assistant
 
-CLI local con **Gemma 4 E4B** + **Ollama** + **NotebookLM** integration. Chateá en español sobre Python y DevOps, guardá sesiones en SQLite, y exportá conocimiento estructurado a tu vault de **Obsidian**.
+> CLI local para chat con **Gemma 4 E4B** + **Obsidian** como cerebro. Guardá sesiones, extraé conocimiento, y construí tu segunda memoria.
+
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://python.org)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ---
 
-## Arquitectura
+## Demo
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                      PyCloud CLI                         │
-├─────────────────────────────────────────────────────────┤
-│  MemoryChatService                                       │
-│  ┌───────────┐  ┌───────────┐  ┌─────────────────────┐  │
-│  │  Ollama   │  │ KB Local  │  │  ObsidianWriter     │  │
-│  │  (LLM)    │  │  Adapter  │  │  (TagGenerator)     │  │
-│  └─────┬─────┘  └─────┬─────┘  └──────────┬──────────┘  │
-│        │               │                    │             │
-│        ▼               ▼                    ▼             │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │              SQLiteMemoryAdapter                   │   │
-│  │   (chat_sessions + FTS5 full-text search)          │   │
-│  └─────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────┘
+$ uv run pycloud repl --vault "mi-vault"
+╔══════════════════════════════════════════════════════════════╗
+║  PyCloud Assistant — Gemma4 E4B                              ║
+║  Vault: mi-vault                                             ║
+╚══════════════════════════════════════════════════════════════╝
+
+You: Cómo uso dataclass frozen?
+  Search Results for 'dataclass frozen'
+  ┌──────────────────────┬──────────────────┬───────┐
+  │ #                     │ Title           │ Score │
+  ├───────────────────────┼─────────────────┼───────┤
+  │ 1                     │ @dataclass      │ 18.1  │
+  └───────────────────────┴─────────────────┴───────┘
+
+  Gemma4: El uso de `frozen=True` en `@dataclass` es una
+  característica que convierte tu clase en inmutable...
+
+You: /export
+  📤 Chat exportado a PyCloud Chats/
 ```
 
 ---
 
-## Cómo instalar
+## Características
 
-### Requisitos
+- **Chat local con Gemma 4 E4B** via Ollama (sin API keys, sin costos)
+- **Knowledge base local** con búsqueda semántica
+- **Obsidian como memoria externa** — notas exportadas con tags semánticos que colorean el grafo
+- **NotebookLM sync** — importá source materials automáticamente
+- **Ingest URL** — guardá contenido web como notas estructuradas
+- **SQLite persistence** — sesiones guardadas con FTS5 search
+- **Sistema de tags inteligente** — detecta Python, async, typing, testing, etc.
+
+---
+
+## Requisitos
 
 - **Python 3.11+**
-- **Ollama** instalado y corriendo (`ollama serve`)
-- Modelo **gemma4-e4b** descargado:
+- **Ollama** instalado y corriendo
+- Modelo **gemma4-e4b**:
   ```bash
   ollama create pycloud -f modelfile/pycloud.modelfile
   ```
-- (Opcional) **Obsidian** con vault configurado
+- (Opcional) **Obsidian** vault + **NotebookLM** API token
 
-### Setup
+---
+
+## Instalación
 
 ```bash
-# Clonar o entrar al proyecto
-cd Agente_testing
+# 1. Clonar el repo
+git clone https://github.com/Ponce1969/Agente_Testing_Local.git
+cd Agente_Testing_Local
 
-# Instalar dependencias
+# 2. Instalar dependencias
 uv sync
 
-# Inicializar knowledge base
+# 3. Inicializar knowledge base
 uv run pycloud init
 
-# Opcional: configurar vault de Obsidian
-# Editar src/pycloud_assistant/main.py → vault_path default o usar --vault
+# 4. Configurar variables de entorno (crear .env)
+cat > .env << 'EOF'
+# Vault de Obsidian (requerido para comandos --vault)
+PYCLOUD_VAULT=/path/to/your/vault
+
+# NotebookLM (opcional para sync)
+NOTEBOOK_ID=tu_notebook_id
+NOTEBOOKLM_TOKEN=tu_token
+EOF
+
+# 5. Login a NotebookLM (si usás sync)
+notebooklm login
 ```
 
 ---
 
-## Cómo usar
+## Uso rápido
 
-### Chat interactivo (REPL)
+### Chat interactivo
 
 ```bash
-uv run pycloud repl --vault "C:/Users/tu_usuario/vault_obsidian"
+uv run pycloud repl --vault "mi-vault"
 ```
 
-**Comandos dentro del REPL:**
+### Comandos del REPL
 
 | Comando | Acción |
 |---------|--------|
-| `/save` | Guardar sesión actual en SQLite |
-| `/export` | Exportar chat a Obsidian (PyCloud Chats/) |
-| `/knowledge` | Extraer fragmento a Obsidian (Knowledge/) |
-| `/clear` | Limpiar sesión actual (mantiene en SQLite) |
+| `/save` | Guardar sesión en SQLite |
+| `/export` | Exportar chat a Obsidian |
+| `/knowledge` | Extraer concepto clave a Obsidian |
 | `/history` | Ver sesiones guardadas |
 | `/load <id>` | Cargar sesión previa |
-| `/delete <id>` | Borrar sesión de SQLite |
-| `/title <t>` | Cambiar título de sesión |
-| `/search <q>` | Buscar en sesiones guardadas |
-| `/help` | Mostrar ayuda |
+| `/search <q>` | Buscar en sesiones |
+| `/clear` | Limpiar sesión actual |
 | `/exit` | Salir (pregunta si guardar) |
 
 ### Chat one-shot
 
 ```bash
-uv run pycloud chat "Cómo uso dataclass frozen?"
-uv run pycloud chat "Explicame async/await" --no-kb
+uv run pycloud chat "Explicame dataclass frozen"
 ```
 
 ### Buscar en knowledge base
@@ -93,100 +119,75 @@ uv run pycloud chat "Explicame async/await" --no-kb
 uv run pycloud search "dataclass patterns"
 ```
 
-### Verificar conocimiento (cambia #unverified → #verified)
+### Importar URL a Obsidian
 
 ```bash
-uv run pycloud verify "Python Dataclass Tip"
+uv run pycloud ingest-url "https://docs.python.org/3/library/dataclasses.html" \
+  --vault "mi-vault" \
+  --tags "python,datatypes"
 ```
 
-### Estadísticas de tags en vault
+### Sync NotebookLM
 
 ```bash
-uv run pycloud tag-stats
+uv run pycloud sync-notebooklm
 ```
 
 ---
 
-## Sistema de Tags
-
-Cada nota exportada a Obsidian lleva tags semánticos que colorean el grafo:
-
-| Tag | Color | Significado |
-|-----|-------|-------------|
-| `#pycloud` | Azul | Origen (siempre presente) |
-| `#ai-chat` | Púrpura | Chat exportado |
-| `#knowledge` | Verde | Conocimiento extraído |
-| `#source` | Naranja | Fuente NotebookLM |
-| `#daily` | Gris | Daily notes |
-| `#unverified` | Rojo 🔴 (pulsa) | No verificado |
-| `#verified` | Verde oscuro | Verificado por usuario |
-| `#python`, `#async`, `#testing`, etc. | Temas | Detectados automáticamente |
-
-### Activar colores del grafo
-
-1. Abrir Obsidian → **Settings → Appearance → CSS Snippets**
-2. Click en "Open snippets folder"
-3. Copiar `obsidian-snippets/pycloud-graph.css` a esa carpeta
-4. Toggle enabled ✅
-
----
-
-## Estructura de archivos
+## Workflow
 
 ```
-Agente_testing/
-├── src/pycloud_assistant/
-│   ├── application/
-│   │   ├── chat_service.py          # Chat sin persistencia
-│   │   └── memory_chat_service.py    # Chat con SQLite + Obsidian
-│   ├── domain/
-│   │   ├── models.py                # Document, Conversation, ChatSession, Message
-│   │   └── ports.py                 # LLMPort, KBPort, UIPort
-│   └── infrastructure/
-│       ├── memory_adapter.py         # SQLite + FTS5
-│       ├── obsidian_writer.py        # Exporta a vault
-│       ├── tag_generator.py          # Tags inteligentes
-│       ├── kb_local_adapter.py       # Knowledge base local
-│       └── ollama_adapter.py         # LLM via Ollama
-├── knowledge_base/
-│   ├── memory.db                     # SQLite (sesiones)
-│   ├── raw_exports/                  # HTML de NotebookLM
-│   └── processed/                    # MD parsed de NotebookLM
-├── obsidian-snippets/
-│   └── pycloud-graph.css            # Colores para el grafo
-├── tests/                           # 101 tests
-├── run.py                           # Wrapper UTF-8 para Windows
-└── pyproject.toml
-```
-
----
-
-## Workflow completo
-
-```
-1. Arrancás REPL
+1. Chat
    $ uv run pycloud repl --vault "mi-vault"
-
-2. Preguntás algo
    You: Cómo uso dataclass frozen?
-   Gemma4: [responde]
+   Gemma4: [respuesta]
 
-3. Guardás en SQLite (backup local)
+2. Guardar sesión
    You: /save
-   💾 Guardado!
+   💾 Sesión guardada en SQLite
 
-4. Extraés conocimiento importante
+3. Exportar a Obsidian
+   You: /export
+   📤 Chat en PyCloud Chats/
+
+4. Extraer conocimiento clave
    You: /knowledge
    Title: Dataclass Frozen Pattern
-   Content: [lo más importante]
    📤 Guardado en Knowledge/ (#unverified)
 
-5. Verificás cuando lo probaste
+5. Verificar cuando lo probaste
    $ uv run pycloud verify "Dataclass Frozen Pattern"
    ✅ #unverified → #verified
-
-6. Tu grafo cambia: 🔴 → 🟢
 ```
+
+---
+
+## Configuración
+
+### Variables de entorno
+
+| Variable | Descripción | Requerido |
+|----------|-------------|-----------|
+| `PYCLOUD_VAULT` | Path al vault de Obsidian | Sí |
+| `NOTEBOOK_ID` | ID del notebook de NotebookLM | No |
+| `NOTEBOOKLM_TOKEN` | Token de NotebookLM API | No |
+
+### Sistema de tags
+
+Cada nota exportada lleva tags que colorean el grafo de Obsidian:
+
+| Tag | Significado |
+|-----|-------------|
+| `#pycloud` | Origen (siempre) |
+| `#ai-chat` | Chat exportado |
+| `#knowledge` | Conocimiento extraído |
+| `#source` | Fuente NotebookLM |
+| `#unverified` | Por verificar 🔴 |
+| `#verified` | Verificado 🟢 |
+| `#python`, `#async`, `#testing`... | Temas detectados |
+
+Para activar los colores del grafo: **Settings → Appearance → CSS Snippets** → copiar `obsidian-snippets/pycloud-graph.css`
 
 ---
 
@@ -201,9 +202,23 @@ uv run ruff check src/
 
 # Type check
 uv run mypy src/ --strict
+```
 
-# Un test específico
-uv run pytest tests/test_memory_adapter.py -v
+---
+
+## Estructura
+
+```
+pycloud_assistant/
+├── src/pycloud_assistant/
+│   ├── application/          # ChatService, IngestService
+│   ├── domain/              # Models, Ports (interfaces)
+│   └── infrastructure/      # Adapters (SQLite, Ollama, Obsidian, etc.)
+├── tests/                   # 111 tests
+├── knowledge_base/          # SQLite DB + processed docs
+├── obsidian-snippets/       # CSS para grafo
+├── Docs/Spec/               # Specs y diseño
+└── pyproject.toml
 ```
 
 ---
@@ -211,12 +226,6 @@ uv run pytest tests/test_memory_adapter.py -v
 ## Créditos
 
 - **Gemma 4 E4B** — modelo local via [Ollama](https://ollama.com)
-- **NotebookLM** — source materials para knowledge base
-- **Obsidian** — PKM system con grafo visual
-- Inspirado en el workflow de [Hipster Workflow](https://arg.ncrc.io/) para construcción de conocimiento
-
----
-
-## Spec
-
-El spec completo está en `Docs/Spec/Obsidian_implementacion.md` — define la taxonomía de tags, flujos de exportación, y comportamiento del grafo.
+- **NotebookLM** — source materials
+- **Obsidian** — PKM con grafo visual
+- Inspirado en [Hipster Workflow](https://arg.ncrc.io/) para construcción de conocimiento

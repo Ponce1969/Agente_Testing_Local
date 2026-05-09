@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Annotated
 
 import typer
 import yaml
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from .application import ChatService, IngestService
 from .domain.exceptions import DomainError
@@ -232,7 +236,7 @@ def export(
     vault_path: Annotated[
         Path,
         typer.Option(help="Obsidian vault path"),
-    ] = Path("C:/Users/cerra/obsidian_cerebro"),
+    ] = Path(os.getenv("PYCLOUD_VAULT", "")),
     title: str = typer.Option("", "--title", "-t", help="Custom title for the note"),
 ) -> None:
     """Export a chat session to Obsidian vault.
@@ -285,7 +289,7 @@ def verify(
     vault_path: Annotated[
         Path,
         typer.Option(help="Obsidian vault path"),
-    ] = Path("C:/Users/cerra/obsidian_cerebro"),
+    ] = Path(os.getenv("PYCLOUD_VAULT", "")),
 ) -> None:
     """Change #unverified to #verified in a knowledge note.
 
@@ -343,7 +347,7 @@ def tag_stats(
     vault_path: Annotated[
         Path,
         typer.Option(help="Obsidian vault path"),
-    ] = Path("C:/Users/cerra/obsidian_cerebro"),
+    ] = Path(os.getenv("PYCLOUD_VAULT", "")),
 ) -> None:
     """Show tag statistics from your Obsidian vault.
 
